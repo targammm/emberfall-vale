@@ -42,9 +42,9 @@ function stageCover(state) {
     { kind: 'shelter', x: p.x - 96, y: p.y - 18, flicker: 0 },
     { kind: 'torch', x: p.x + 128, y: p.y - 52, flicker: 0.8 },
   );
-  placeWolf(state, 215, 58, 60);
-  placeWolf(state, 268, -66, 38);
-  placeWolf(state, -238, 96, 60);
+  placeWolf(state, 185, 42, 60);
+  placeWolf(state, 232, -52, 38);
+  placeWolf(state, -198, 74, 60);
   state.announcedNight = true;
   addFloater(state, p.x + 215, p.y + 20, 'WOLF!', '#ff7d6e');
   addFloater(state, p.x + 40, p.y - 58, 'Campfire keeps them back', '#ffb347');

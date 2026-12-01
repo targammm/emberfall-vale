@@ -69,7 +69,7 @@ export const PALETTE = {
   hudMuted: '#c9bd9d',
   health: '#d84f4f',
   hunger: '#e8a33d',
-  wolfFur: '#3a3f4a',
+  wolfFur: '#5a6376',
   wolfEye: '#ff5147',
 };
 

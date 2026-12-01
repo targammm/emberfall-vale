@@ -127,11 +127,11 @@ function drawStructure(ctx, structure, time) {
     const flick = 1 + Math.sin(time * 11 + structure.flicker * 9) * 0.18;
     ctx.fillStyle = PALETTE.fire;
     ctx.beginPath();
-    ctx.ellipse(x, y - 6 * flick, 9, 15 * flick, 0, 0, Math.PI * 2);
+    ctx.ellipse(x, y - 7 * flick, 11, 18 * flick, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = PALETTE.fireCore;
     ctx.beginPath();
-    ctx.ellipse(x, y - 3, 5, 8 * flick, 0, 0, Math.PI * 2);
+    ctx.ellipse(x, y - 3, 6, 10 * flick, 0, 0, Math.PI * 2);
     ctx.fill();
   } else if (structure.kind === 'shelter') {
     ctx.fillStyle = '#8a6844';
@@ -163,12 +163,12 @@ function drawStructure(ctx, structure, time) {
 }
 
 function drawWolf(ctx, wolf, time, dir) {
-  ctx.fillStyle = wolf.flashTimer > 0 ? '#8d4a44' : PALETTE.wolfFur;
+  ctx.fillStyle = wolf.flashTimer > 0 ? '#a8564e' : PALETTE.wolfFur;
   ctx.beginPath();
-  ctx.ellipse(wolf.x, wolf.y, 24, 13, 0, 0, Math.PI * 2);
+  ctx.ellipse(wolf.x, wolf.y, 27, 15, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.beginPath();
-  ctx.arc(wolf.x + dir * 22, wolf.y - 6, 10, 0, Math.PI * 2);
+  ctx.arc(wolf.x + dir * 22, wolf.y - 6, 11, 0, Math.PI * 2);
   ctx.fill();
   ctx.beginPath();
   ctx.moveTo(wolf.x + dir * 16, wolf.y - 14);
@@ -183,9 +183,14 @@ function drawWolf(ctx, wolf, time, dir) {
   ctx.moveTo(wolf.x - dir * 22, wolf.y - 4);
   ctx.lineTo(wolf.x - dir * 34, wolf.y - 10 + wag);
   ctx.stroke();
+  const eyeGlow = ctx.createRadialGradient(wolf.x + dir * 25, wolf.y - 8, 1, wolf.x + dir * 25, wolf.y - 8, 9);
+  eyeGlow.addColorStop(0, 'rgba(255,81,71,0.85)');
+  eyeGlow.addColorStop(1, 'rgba(255,81,71,0)');
+  ctx.fillStyle = eyeGlow;
+  ctx.fillRect(wolf.x + dir * 25 - 9, wolf.y - 17, 18, 18);
   ctx.fillStyle = PALETTE.wolfEye;
   ctx.beginPath();
-  ctx.arc(wolf.x + dir * 25, wolf.y - 8, 2.4, 0, Math.PI * 2);
+  ctx.arc(wolf.x + dir * 25, wolf.y - 8, 3, 0, Math.PI * 2);
   ctx.fill();
   if (wolf.health < 60) {
     ctx.fillStyle = 'rgba(0,0,0,0.55)';
@@ -200,23 +205,23 @@ function drawPlayer(ctx, state, time) {
   const bob = Math.sin(time * 7) * 1.5;
   ctx.fillStyle = 'rgba(0,0,0,0.25)';
   ctx.beginPath();
-  ctx.ellipse(player.x, player.y + 16, 16, 5, 0, 0, Math.PI * 2);
+  ctx.ellipse(player.x, player.y + 17, 21, 6, 0, 0, Math.PI * 2);
   ctx.fill();
-  ctx.fillStyle = '#31517d';
-  ctx.fillRect(player.x - 9, player.y - 2 + bob, 18, 17);
-  ctx.fillStyle = '#e0b48c';
+  ctx.fillStyle = '#3d63a0';
+  ctx.fillRect(player.x - 11, player.y - 3 + bob, 22, 20);
+  ctx.fillStyle = '#eec39a';
   ctx.beginPath();
-  ctx.arc(player.x, player.y - 10 + bob, 9, 0, Math.PI * 2);
+  ctx.arc(player.x, player.y - 12 + bob, 11, 0, Math.PI * 2);
   ctx.fill();
-  ctx.fillStyle = '#7a4a2b';
+  ctx.fillStyle = '#8a5a33';
   ctx.beginPath();
-  ctx.arc(player.x, player.y - 13 + bob, 9.5, Math.PI, Math.PI * 2);
+  ctx.arc(player.x, player.y - 15 + bob, 11.5, Math.PI, Math.PI * 2);
   ctx.fill();
-  ctx.fillRect(player.x - 9.5, player.y - 13 + bob, 19, 3.5);
+  ctx.fillRect(player.x - 11.5, player.y - 15 + bob, 23, 4);
   // Spear in hand once crafted, plain staff before that.
-  ctx.strokeStyle = player.spearLevel > 0 ? '#9aa2ab' : '#8a6844';
-  ctx.lineWidth = 3.5;
-  const reach = player.swingTimer > 0 ? 34 : 20;
+  ctx.strokeStyle = player.spearLevel > 0 ? '#c3ccd4' : '#a97a4c';
+  ctx.lineWidth = 4.5;
+  const reach = player.swingTimer > 0 ? 46 : 27;
   ctx.beginPath();
   ctx.moveTo(player.x + player.facing * 8, player.y + 2 + bob);
   ctx.lineTo(player.x + player.facing * reach, player.y - 8 + bob);
@@ -251,7 +256,7 @@ function drawWorld(ctx, state) {
   for (const actor of actors) actor.draw();
   // Night: a cold veil, then warm light pooled around fires and the survivor.
   if (dark > 0.02) {
-    ctx.fillStyle = `rgba(9,14,30,${(dark * 0.52).toFixed(3)})`;
+    ctx.fillStyle = `rgba(9,14,30,${(dark * 0.4).toFixed(3)})`;
     ctx.fillRect(cam.x, cam.y, VIEW.width, VIEW.height);
     ctx.globalCompositeOperation = 'lighter';
     const glow = (x, y, r, strength) => {
@@ -262,8 +267,8 @@ function drawWorld(ctx, state) {
       ctx.fillRect(x - r, y - r, r * 2, r * 2);
     };
     for (const s of state.structures) {
-      if (s.kind === 'campfire') glow(s.x, s.y, 150, 0.34 * dark);
-      if (s.kind === 'torch') glow(s.x, s.y, 95, 0.26 * dark);
+      if (s.kind === 'campfire') glow(s.x, s.y, 165, 0.42 * dark);
+      if (s.kind === 'torch') glow(s.x, s.y, 100, 0.3 * dark);
     }
     glow(state.player.x, state.player.y, 80, 0.13 * dark);
     ctx.globalCompositeOperation = 'source-over';

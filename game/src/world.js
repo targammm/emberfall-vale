@@ -131,7 +131,7 @@ export function boostDensityNear(state, x, y, seed) {
   const kinds = ['tree', 'tree', 'rock', 'bush', 'tree', 'bush', 'rock', 'grass', 'grass'];
   for (let i = 0; i < kinds.length; i += 1) {
     const angle = (i / kinds.length) * Math.PI * 2 + randRange(random, -0.2, 0.2);
-    const dist = randRange(random, 120, 330);
+    const dist = randRange(random, 100, 280);
     state.nodes.push({
       kind: kinds[i],
       x: x + Math.cos(angle) * dist,
